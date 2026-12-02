@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Fraunces", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+    --color-forest: #047857;
+    --color-sage: #D1FAE5;
+    --color-ivory: #FFFDF7;
+    --color-paper: #FFFFFF;
+    --color-terracotta: #C2310B;
+    --color-ochre: #FBBF24;
+    --color-powder: #DBEAFE;
+    --color-cobalt: #1D4ED8;
+    --color-berry: #9D174D;
+    --color-ink: #0F172A;
+    --color-muted: #334155;
+    --color-petrol: #0E4756;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-petrol);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+  }
+
+  html.text-scale-large {
+    font-size: 18px;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* WCAG 2.2 AA Focus Visibility */
+  :focus-visible {
+    outline: 3px solid #1D4ED8;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Crisp A4 Print Rules for ASCOLTAMI, Socialiadi Cards, Casa Attiva, and Reports */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-sheet {
+    box-shadow: none !important;
+    border: 1px solid #333333 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
