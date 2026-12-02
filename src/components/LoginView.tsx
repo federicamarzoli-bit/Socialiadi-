@@ -122,23 +122,23 @@ export const LoginView: React.FC = () => {
   };
 
   return (
-    <main className="mx-auto max-w-[1160px] space-y-8 px-4 py-8 sm:px-6">
+    <main className="mx-auto max-w-[1160px] space-y-5 px-3 py-4 sm:space-y-8 sm:px-6 sm:py-8">
       {/* Top Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-white p-6 shadow-sm">
-        <div className="flex items-center gap-4">
+      <div className="flex flex-col justify-between gap-4 rounded-3xl bg-white p-4 shadow-sm sm:flex-row sm:flex-wrap sm:items-center sm:p-6">
+        <div className="flex items-center gap-3.5 sm:gap-4">
           <img
             src="/assets/aistudio/Icona_0ff15107.JPG"
             alt="Icona SOCIALIADI 2056"
-            className="h-16 w-16 rounded-2xl object-cover shadow-sm"
+            className="h-14 w-14 shrink-0 rounded-2xl object-cover shadow-sm sm:h-16 sm:w-16"
           />
           <div>
-            <p className="text-xs font-extrabold uppercase tracking-wider text-[#1D4ED8]">
+            <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#1D4ED8] sm:text-xs">
               Simulazione Reale · Accesso, Dati e Consensi
             </p>
-            <h1 className="font-display text-3xl font-bold text-[#0F172A]">
+            <h1 className="font-display text-xl font-bold text-[#0F172A] sm:text-3xl">
               Entra in Socialiadi con i tuoi dati
             </h1>
-            <p className="text-sm font-medium text-[#334155]">
+            <p className="text-xs font-medium text-[#334155] sm:text-sm">
               Registrati con scelte reali di privacy oppure cambia profilo per verificare permessi e risposte.
             </p>
           </div>
@@ -147,7 +147,7 @@ export const LoginView: React.FC = () => {
         <button
           type="button"
           onClick={() => setSection('home')}
-          className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border-2 border-[#0F172A]/20 bg-[#F8FAFC] px-4 py-2 text-xs font-extrabold text-[#0F172A] hover:bg-[#EFF6FF]"
+          className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border-2 border-[#0F172A]/20 bg-[#F8FAFC] px-4 py-2 text-xs font-extrabold text-[#0F172A] hover:bg-[#EFF6FF] sm:w-auto"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Torna alla prima schermata</span>
@@ -158,21 +158,21 @@ export const LoginView: React.FC = () => {
       <div
         role="tablist"
         aria-label="Modalità di accesso"
-        className="inline-flex flex-wrap gap-2 rounded-2xl bg-white/15 p-1.5 backdrop-blur-sm"
+        className="grid w-full grid-cols-2 gap-1.5 rounded-2xl bg-white/15 p-1.5 backdrop-blur-sm sm:inline-flex sm:w-auto sm:gap-2"
       >
         <button
           type="button"
           role="tab"
           aria-selected={mode === 'register'}
           onClick={() => setMode('register')}
-          className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 py-2 text-sm font-extrabold transition-colors ${
+          className={`inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold transition-colors sm:px-5 sm:text-sm ${
             mode === 'register'
               ? 'bg-[#FBBF24] text-[#0F172A] shadow-sm'
               : 'text-white hover:bg-white/15'
           }`}
         >
-          <UserPlus className="h-4 w-4" aria-hidden="true" />
-          <span>Registrati ora (Dati + Consensi)</span>
+          <UserPlus className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>Registrati ora</span>
         </button>
 
         <button
@@ -180,14 +180,14 @@ export const LoginView: React.FC = () => {
           role="tab"
           aria-selected={mode === 'existing'}
           onClick={() => setMode('existing')}
-          className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 py-2 text-sm font-extrabold transition-colors ${
+          className={`inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold transition-colors sm:px-5 sm:text-sm ${
             mode === 'existing'
               ? 'bg-white text-[#0F172A] shadow-sm'
               : 'text-white hover:bg-white/15'
           }`}
         >
-          <Users className="h-4 w-4" aria-hidden="true" />
-          <span>Accedi / Cambia profilo ({displayCitizens.length + professionalRoles.length})</span>
+          <Users className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>Profili ({displayCitizens.length + professionalRoles.length})</span>
         </button>
       </div>
 
@@ -451,7 +451,7 @@ export const LoginView: React.FC = () => {
                     Chi autorizzi a vedere il tuo stato? (se non spunti, resta bloccato):
                   </p>
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    <label className="flex cursor-pointer items-center gap-2.5 rounded-xl border-2 border-[#CBD5E1] bg-white p-2.5 text-xs font-bold text-[#0F172A]">
+                    <label className="flex min-h-[46px] cursor-pointer items-center gap-2.5 rounded-xl border-2 border-[#CBD5E1] bg-white p-2.5 text-xs font-bold text-[#0F172A]">
                       <input
                         type="checkbox"
                         checked={shareFamily}
@@ -461,7 +461,7 @@ export const LoginView: React.FC = () => {
                       <span>Familiare / Vicino (no dati salute)</span>
                     </label>
 
-                    <label className="flex cursor-pointer items-center gap-2.5 rounded-xl border-2 border-[#CBD5E1] bg-white p-2.5 text-xs font-bold text-[#0F172A]">
+                    <label className="flex min-h-[46px] cursor-pointer items-center gap-2.5 rounded-xl border-2 border-[#CBD5E1] bg-white p-2.5 text-xs font-bold text-[#0F172A]">
                       <input
                         type="checkbox"
                         checked={shareCoach}
@@ -471,7 +471,7 @@ export const LoginView: React.FC = () => {
                       <span>Community Coach (Elena)</span>
                     </label>
 
-                    <label className="flex cursor-pointer items-center gap-2.5 rounded-xl border-2 border-[#CBD5E1] bg-white p-2.5 text-xs font-bold text-[#0F172A]">
+                    <label className="flex min-h-[46px] cursor-pointer items-center gap-2.5 rounded-xl border-2 border-[#CBD5E1] bg-white p-2.5 text-xs font-bold text-[#0F172A]">
                       <input
                         type="checkbox"
                         checked={shareHealthPro}
@@ -481,7 +481,7 @@ export const LoginView: React.FC = () => {
                       <span>Medico (Dr. Marco Bellini)</span>
                     </label>
 
-                    <label className="flex cursor-pointer items-center gap-2.5 rounded-xl border-2 border-[#CBD5E1] bg-white p-2.5 text-xs font-bold text-[#0F172A]">
+                    <label className="flex min-h-[46px] cursor-pointer items-center gap-2.5 rounded-xl border-2 border-[#CBD5E1] bg-white p-2.5 text-xs font-bold text-[#0F172A]">
                       <input
                         type="checkbox"
                         checked={shareKinesiologist}

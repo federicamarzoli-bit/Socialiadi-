@@ -11,22 +11,22 @@ export const EvidenceLabView: React.FC = () => {
   );
 
   return (
-    <main className="mx-auto max-w-[1280px] space-y-8 px-4 py-8 sm:px-6">
-      <div className="flex flex-wrap items-end justify-between gap-6 rounded-3xl bg-white p-6 shadow-sm sm:p-7">
+    <main className="mx-auto max-w-[1280px] space-y-6 px-3 py-4 sm:space-y-8 sm:px-6 sm:py-8">
+      <div className="flex flex-wrap items-end justify-between gap-4 rounded-3xl bg-white p-4 shadow-sm sm:gap-6 sm:p-7">
         <div className="max-w-2xl space-y-2">
           <p className="text-xs font-bold text-[#C2310B]">
             Evidence Lab · Prevenzione basata sulle evidenze
           </p>
-          <h1 className="font-display text-3xl font-bold text-[#047857] sm:text-4xl">
+          <h1 className="font-display text-2xl font-bold text-[#047857] sm:text-4xl">
             Fonti scientifiche e istituzionali verificate
           </h1>
-          <p className="text-base text-[#334155]">
+          <p className="text-sm text-[#334155] sm:text-base">
             Distinguiamo chiaramente tra linee guida ufficiali, studi pubblicati, norme italiane e
             scelte progettuali di SOCIALIADI.
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex w-full gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:pb-0 lg:w-auto">
           {(
             [
               'Tutte',
@@ -40,7 +40,7 @@ export const EvidenceLabView: React.FC = () => {
               key={t}
               type="button"
               onClick={() => setFilterType(t)}
-              className={`min-h-[38px] rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
+              className={`min-h-[44px] rounded-xl px-3.5 py-1.5 text-xs font-bold transition-colors whitespace-nowrap shrink-0 ${
                 filterType === t
                   ? 'bg-[#047857] text-white'
                   : 'border border-[#047857]/25 bg-white text-[#047857] hover:bg-[#D1FAE5]/40'

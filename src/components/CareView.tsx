@@ -126,12 +126,12 @@ export const CareView: React.FC = () => {
   }
 
   return (
-    <main className="mx-auto max-w-[1280px] space-y-10 px-4 py-8 sm:px-6">
+    <main className="mx-auto max-w-[1280px] space-y-6 px-3 py-4 sm:space-y-10 sm:px-6 sm:py-8">
       {/* Header Section */}
-      <div className="no-print flex flex-wrap items-start justify-between gap-6 rounded-3xl bg-white p-6 shadow-sm sm:p-7">
+      <div className="no-print flex flex-wrap items-start justify-between gap-4 rounded-3xl bg-white p-4 shadow-sm sm:gap-6 sm:p-7">
         <div className="max-w-2xl space-y-2">
           <p className="text-xs font-bold text-[#C2310B]">Pilastro 01 · CARE — Prendersi cura</p>
-          <h1 className="font-display text-3xl font-bold text-[#047857] sm:text-4xl">
+          <h1 className="font-display text-2xl font-bold text-[#047857] sm:text-4xl">
             ASCOLTAMI — {activeCitizen.firstName} {activeCitizen.lastNameInitial}
           </h1>
           <p className="text-base text-[#334155]">
@@ -253,36 +253,36 @@ export const CareView: React.FC = () => {
 
           {/* Toggle: Printable A4 Paper Card vs Future Domestic Hardware Simulation */}
           <div className="space-y-4 border-t border-[#047857]/15 pt-5">
-            <div className="no-print flex flex-wrap items-center justify-between gap-3">
-              <div role="tablist" aria-label="Modalità ASCOLTAMI" className="inline-flex rounded-lg bg-[#EFF6FF] p-1">
+            <div className="no-print flex flex-col items-stretch justify-between gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <div role="tablist" aria-label="Modalità ASCOLTAMI" className="grid grid-cols-2 gap-1 rounded-xl bg-[#EFF6FF] p-1 sm:inline-flex">
                 <button
                   type="button"
                   role="tab"
                   aria-selected={faroMode === 'paper'}
                   onClick={() => setFaroMode('paper')}
-                  className={`min-h-[38px] rounded-md px-3 py-1.5 text-xs font-bold transition-colors ${
+                  className={`min-h-[44px] rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
                     faroMode === 'paper' ? 'bg-[#047857] text-white' : 'text-[#334155]'
                   }`}
                 >
-                  Carta A4 (senza smartphone)
+                  Carta A4
                 </button>
                 <button
                   type="button"
                   role="tab"
                   aria-selected={faroMode === 'future_device'}
                   onClick={() => setFaroMode('future_device')}
-                  className={`min-h-[38px] rounded-md px-3 py-1.5 text-xs font-bold transition-colors ${
+                  className={`min-h-[44px] rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
                     faroMode === 'future_device' ? 'bg-[#047857] text-white' : 'text-[#334155]'
                   }`}
                 >
-                  Futuro oggetto domestico (simulato)
+                  Oggetto futuro
                 </button>
               </div>
 
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[#047857] px-4 py-2 text-xs font-bold text-white hover:bg-[#065F46]"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#047857] px-4 py-2 text-xs font-bold text-white hover:bg-[#065F46] sm:w-auto"
               >
                 <Printer className="h-4 w-4" aria-hidden="true" />
                 <span>Stampa scheda A4</span>
@@ -324,7 +324,7 @@ export const CareView: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="mt-4 grid grid-cols-3 gap-2 border-t border-[#047857]/15 pt-3 text-center text-xs font-bold">
+                <div className="mt-4 grid grid-cols-1 gap-2 border-t border-[#047857]/15 pt-3 text-center text-xs font-bold sm:grid-cols-3">
                   <div className="rounded border border-[#047857]/40 bg-white p-2 text-[#047857]">
                     [ ] Sto bene, ci sentiamo presto
                   </div>
@@ -592,8 +592,8 @@ export const CareView: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-end gap-3 border-t border-[#047857]/12 pt-4">
-              <div>
+            <div className="flex flex-col gap-3 border-t border-[#047857]/12 pt-4 sm:flex-row sm:flex-wrap sm:items-end">
+              <div className="w-full sm:w-auto">
                 <label htmlFor="new-contact-name" className="block text-xs font-bold text-[#047857]">
                   Aggiungi persona autorizzata
                 </label>
@@ -603,10 +603,10 @@ export const CareView: React.FC = () => {
                   placeholder="Nome"
                   value={newContactName}
                   onChange={(e) => setNewContactName(e.target.value)}
-                  className="mt-1 min-h-[40px] rounded-lg border border-[#047857]/30 bg-white px-3 text-sm"
+                  className="mt-1 min-h-[44px] w-full rounded-lg border border-[#047857]/30 bg-white px-3 text-sm sm:w-auto"
                 />
               </div>
-              <div>
+              <div className="w-full sm:w-auto">
                 <label htmlFor="new-contact-rel" className="block text-xs font-bold text-[#047857]">
                   Relazione
                 </label>
@@ -616,7 +616,7 @@ export const CareView: React.FC = () => {
                   placeholder="es. Vicino / Amico"
                   value={newContactRelation}
                   onChange={(e) => setNewContactRelation(e.target.value)}
-                  className="mt-1 min-h-[40px] rounded-lg border border-[#047857]/30 bg-white px-3 text-sm"
+                  className="mt-1 min-h-[44px] w-full rounded-lg border border-[#047857]/30 bg-white px-3 text-sm sm:w-auto"
                 />
               </div>
               <button
@@ -639,7 +639,7 @@ export const CareView: React.FC = () => {
                   setNewContactName('');
                   setNewContactRelation('');
                 }}
-                className="min-h-[40px] rounded-lg border border-[#047857] bg-white px-3.5 py-2 text-xs font-bold text-[#047857]"
+                className="min-h-[44px] w-full rounded-lg border border-[#047857] bg-white px-4 py-2 text-xs font-bold text-[#047857] sm:w-auto"
               >
                 Aggiungi
               </button>

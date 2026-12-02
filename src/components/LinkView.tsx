@@ -106,17 +106,17 @@ export const LinkView: React.FC = () => {
   }
 
   return (
-    <main className="mx-auto max-w-[1280px] space-y-10 px-4 py-8 sm:px-6">
+    <main className="mx-auto max-w-[1280px] space-y-6 px-3 py-4 sm:space-y-10 sm:px-6 sm:py-8">
       {/* Header */}
-      <div className="flex flex-wrap items-end justify-between gap-6 rounded-3xl bg-white p-6 shadow-sm sm:p-7">
+      <div className="flex flex-wrap items-end justify-between gap-4 rounded-3xl bg-white p-4 shadow-sm sm:gap-6 sm:p-7">
         <div className="max-w-2xl space-y-2">
           <p className="text-xs font-semibold text-[#C2310B]">Pilastro 03 · LINK — Creare legami</p>
-          <h1 className="font-display text-3xl font-bold text-[#047857] sm:text-4xl">
+          <h1 className="font-display text-2xl font-bold text-[#047857] sm:text-4xl">
             {isCoachView
               ? 'Dashboard Community Coach — Elena Marchetti'
               : 'Cerchio di comunità, inviti e Banca del Tempo'}
           </h1>
-          <p className="text-base text-[#334155]">
+          <p className="text-sm text-[#334155] sm:text-base">
             {isCoachView
               ? 'Gestisci le richieste autorizzate, organizza i ricontatti e raccorda cittadini e territorio senza diagnosi né accesso a dati sanitari.'
               : 'Il cittadino al centro della propria rete tra familiari, giovani, vicini, volontari e associazioni territoriali.'}

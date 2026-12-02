@@ -130,17 +130,17 @@ export const HealthHubView: React.FC = () => {
   };
 
   return (
-    <main className="mx-auto max-w-[1280px] space-y-8 px-4 py-8 sm:px-6">
+    <main className="mx-auto max-w-[1280px] space-y-6 px-3 py-4 sm:space-y-8 sm:px-6 sm:py-8">
       {/* Header + Tabs */}
-      <div className="flex flex-wrap items-end justify-between gap-6 rounded-3xl bg-white p-6 shadow-sm sm:p-7">
+      <div className="flex flex-wrap items-end justify-between gap-4 rounded-3xl bg-white p-4 shadow-sm sm:gap-6 sm:p-7">
         <div className="max-w-2xl space-y-2">
           <p className="text-xs font-semibold text-[#C2310B]">
             Health Hub · La salute incontra la comunità
           </p>
-          <h1 className="font-display text-3xl font-bold text-[#047857] sm:text-4xl">
+          <h1 className="font-display text-2xl font-bold text-[#047857] sm:text-4xl">
             Continuità tra cittadini, Casa della Comunità, ASL e territorio
           </h1>
-          <p className="text-base text-[#334155]">
+          <p className="text-sm text-[#334155] sm:text-base">
             Collega ASL, Dipartimenti di prevenzione, Case della Comunità, ospedali, MMG/pediatri,
             specialisti, IFeC, fisioterapisti, psicologi e chinesiologi AMPA senza creare un FSE parallelo.
           </p>
@@ -149,7 +149,7 @@ export const HealthHubView: React.FC = () => {
         <div
           role="tablist"
           aria-label="Sezioni Health Hub"
-          className="flex flex-wrap gap-1.5 rounded-xl bg-[#D1FAE5]/55 p-1.5"
+          className="flex w-full gap-1.5 overflow-x-auto no-scrollbar rounded-xl bg-[#D1FAE5]/55 p-1.5 lg:w-auto"
         >
           {[
             { id: 'cittadino', label: 'Area Cittadino', icon: Activity },
@@ -166,7 +166,7 @@ export const HealthHubView: React.FC = () => {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setHealthTab(tab.id as typeof healthTab)}
-                className={`inline-flex min-h-[40px] items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                className={`inline-flex min-h-[44px] items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                   active
                     ? 'bg-[#047857] text-[#EFF6FF]'
                     : 'text-[#047857] hover:bg-white/70'

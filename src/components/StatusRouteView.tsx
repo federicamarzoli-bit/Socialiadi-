@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   AlertCircle,
   ArrowLeft,
@@ -136,6 +136,15 @@ export const StatusRouteView: React.FC<StatusRouteViewProps> = ({ mode }) => {
     mode === 'green' ? 'g-move' : mode === 'yellow' ? 'y-food' : 'r-family'
   );
   const [feedback, setFeedback] = useState<string | null>(null);
+  const workspaceRef = useRef<HTMLDivElement>(null);
+
+  const selectTile = (tileId: string) => {
+    setOpenTileId(tileId);
+    setFeedback(null);
+    setTimeout(() => {
+      workspaceRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 60);
+  };
 
   // VERDE: Exercise Lab State
   const [exerciseCat, setExerciseCat] = useState<'Tutte' | MotorCategory>('Tutte');
@@ -384,24 +393,24 @@ export const StatusRouteView: React.FC<StatusRouteViewProps> = ({ mode }) => {
   const activeTiles = mode === 'green' ? greenTiles : mode === 'yellow' ? yellowTiles : redTiles;
 
   return (
-    <main className="mx-auto max-w-[1280px] space-y-6 px-4 py-6 sm:px-6">
+    <main className="mx-auto max-w-[1280px] space-y-5 px-3 py-4 sm:space-y-6 sm:px-6 sm:py-6">
       {/* 1. UNIFIED TOP BAR */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-[#0F172A]/12 bg-white px-4 py-3 shadow-sm">
+      <div className="flex flex-col gap-2.5 rounded-2xl border-2 border-[#0F172A]/12 bg-white px-3.5 py-3 shadow-sm sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-4">
         <button
           type="button"
           onClick={() => setSection('home')}
-          className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border-2 border-[#0F172A]/20 bg-[#F8FAFC] px-4 py-1.5 text-xs font-extrabold text-[#0F172A] hover:bg-[#EFF6FF]"
+          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border-2 border-[#0F172A]/20 bg-[#F8FAFC] px-4 py-1.5 text-xs font-extrabold text-[#0F172A] hover:bg-[#EFF6FF] sm:justify-start"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Torna alla schermata iniziale</span>
         </button>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-bold text-[#334155]">Cambia stato:</span>
+        <div className="grid grid-cols-3 items-center gap-2 sm:flex sm:flex-wrap">
+          <span className="hidden text-xs font-bold text-[#334155] sm:inline">Cambia stato:</span>
           <button
             type="button"
             onClick={() => switchStatusPage('green')}
-            className={`min-h-[36px] rounded-lg px-3 py-1 text-xs font-extrabold ${
+            className={`min-h-[44px] rounded-xl px-3 py-1.5 text-xs font-extrabold sm:min-h-[38px] ${
               mode === 'green'
                 ? 'bg-[#047857] text-white'
                 : 'border-2 border-[#047857]/30 bg-white text-[#047857]'
@@ -412,7 +421,7 @@ export const StatusRouteView: React.FC<StatusRouteViewProps> = ({ mode }) => {
           <button
             type="button"
             onClick={() => switchStatusPage('yellow')}
-            className={`min-h-[36px] rounded-lg px-3 py-1 text-xs font-extrabold ${
+            className={`min-h-[44px] rounded-xl px-3 py-1.5 text-xs font-extrabold sm:min-h-[38px] ${
               mode === 'yellow'
                 ? 'bg-[#FBBF24] text-[#0F172A]'
                 : 'border-2 border-[#D97706]/40 bg-white text-[#92400E]'
@@ -423,7 +432,7 @@ export const StatusRouteView: React.FC<StatusRouteViewProps> = ({ mode }) => {
           <button
             type="button"
             onClick={() => switchStatusPage('red')}
-            className={`min-h-[36px] rounded-lg px-3 py-1 text-xs font-extrabold ${
+            className={`min-h-[44px] rounded-xl px-3 py-1.5 text-xs font-extrabold sm:min-h-[38px] ${
               mode === 'red'
                 ? 'bg-[#C2310B] text-white'
                 : 'border-2 border-[#C2310B]/30 bg-white text-[#C2310B]'
@@ -435,28 +444,28 @@ export const StatusRouteView: React.FC<StatusRouteViewProps> = ({ mode }) => {
       </div>
 
       {/* 2. UNIFIED HERO BANNER */}
-      <section className={`rounded-3xl border-2 p-6 shadow-sm sm:p-7 ${bannerConfig.sectionClass}`}>
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex max-w-3xl flex-wrap items-center gap-4">
-            <div className={`rounded-2xl bg-white p-1 shadow-md ${bannerConfig.ringClass}`}>
+      <section className={`rounded-3xl border-2 p-4 shadow-sm sm:p-7 ${bannerConfig.sectionClass}`}>
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:flex-wrap sm:items-center">
+          <div className="flex max-w-3xl items-center gap-3.5 sm:gap-4">
+            <div className={`shrink-0 rounded-2xl bg-white p-1 shadow-md ${bannerConfig.ringClass}`}>
               <img
                 src="/assets/aistudio/Icona_0ff15107.JPG"
                 alt={`Socialiadi stato ${mode}`}
-                className="h-16 w-16 rounded-xl object-cover"
+                className="h-14 w-14 rounded-xl object-cover sm:h-16 sm:w-16"
               />
             </div>
 
-            <div className="space-y-1">
+            <div className="min-w-0 space-y-1">
               <div
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-extrabold ${bannerConfig.badgeClass}`}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-extrabold sm:px-3 sm:text-xs ${bannerConfig.badgeClass}`}
               >
-                {mode === 'green' && <CheckCircle2 className="h-4 w-4" aria-hidden="true" />}
-                {mode === 'yellow' && <Clock className="h-4 w-4" aria-hidden="true" />}
-                {mode === 'red' && <AlertCircle className="h-4 w-4" aria-hidden="true" />}
-                <span>{bannerConfig.badgeText}</span>
+                {mode === 'green' && <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
+                {mode === 'yellow' && <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
+                {mode === 'red' && <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
+                <span className="truncate">{bannerConfig.badgeText}</span>
               </div>
-              <h1 className="font-display text-2xl font-bold sm:text-3xl">{bannerConfig.title}</h1>
-              <p className={`text-sm font-medium sm:text-base ${bannerConfig.subtitleClass}`}>
+              <h1 className="font-display text-xl font-bold leading-snug sm:text-3xl">{bannerConfig.title}</h1>
+              <p className={`text-xs font-medium sm:text-base ${bannerConfig.subtitleClass}`}>
                 {bannerConfig.subtitle}
               </p>
             </div>
@@ -465,7 +474,7 @@ export const StatusRouteView: React.FC<StatusRouteViewProps> = ({ mode }) => {
           <button
             type="button"
             onClick={() => speakText(bannerConfig.listenText)}
-            className={`inline-flex min-h-[42px] items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-extrabold shadow-sm ${bannerConfig.listenBtnClass}`}
+            className={`inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2 text-xs font-extrabold shadow-sm sm:w-auto ${bannerConfig.listenBtnClass}`}
           >
             <Volume2 className="h-4 w-4" aria-hidden="true" />
             <span>Ascolta</span>
@@ -473,10 +482,10 @@ export const StatusRouteView: React.FC<StatusRouteViewProps> = ({ mode }) => {
         </div>
       </section>
 
-      {/* 3. IDENTICAL 4-ICON INTUITIVE SELECTOR GRID */}
+      {/* 3. IDENTICAL 4-ICON INTUITIVE SELECTOR GRID (2x2 ON MOBILE, 4-COL ON DESKTOP) */}
       <section
         aria-label={`Scegli un'icona per stato ${mode}`}
-        className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+        className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4"
       >
         {activeTiles.map((tile) => {
           const Icon = tile.icon;
@@ -485,42 +494,43 @@ export const StatusRouteView: React.FC<StatusRouteViewProps> = ({ mode }) => {
             <button
               key={tile.id}
               type="button"
-              onClick={() => {
-                setOpenTileId(tile.id);
-                setFeedback(null);
-              }}
+              onClick={() => selectTile(tile.id)}
               aria-expanded={isOpen}
-              className={`group flex flex-col items-center justify-between gap-3.5 rounded-3xl border-4 bg-white p-5 text-center shadow-sm transition-all duration-200 hover:-translate-y-1 ${
+              className={`group flex flex-col items-center justify-between gap-2.5 rounded-3xl border-[3px] bg-white p-3.5 text-center shadow-sm transition-all duration-200 hover:-translate-y-1 sm:gap-3.5 sm:border-4 sm:p-5 ${
                 isOpen ? `${tile.borderColor} ring-4 ring-[#FBBF24]` : tile.borderColor
               }`}
             >
               <div
-                className={`flex h-20 w-20 items-center justify-center rounded-3xl shadow-inner transition-transform group-hover:scale-105 ${tile.iconBg} ${tile.iconColor}`}
+                className={`flex h-14 w-14 items-center justify-center rounded-2xl shadow-inner transition-transform group-hover:scale-105 sm:h-20 sm:w-20 sm:rounded-3xl ${tile.iconBg} ${tile.iconColor}`}
               >
-                <Icon className="h-10 w-10" aria-hidden={true} />
+                <Icon className="h-7 w-7 sm:h-10 sm:w-10" aria-hidden={true} />
               </div>
 
-              <div className="space-y-1">
-                <h2 className="font-display text-xl font-bold text-[#0F172A]">{tile.title}</h2>
-                <p className="text-xs font-medium text-[#334155]">{tile.subtitle}</p>
+              <div className="space-y-0.5 sm:space-y-1">
+                <h2 className="font-display text-base font-bold leading-tight text-[#0F172A] sm:text-xl">
+                  {tile.title}
+                </h2>
+                <p className="hidden text-xs font-medium text-[#334155] sm:block">{tile.subtitle}</p>
               </div>
 
               <span
-                className={`inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-extrabold transition-colors ${tile.btnClass}`}
+                className={`inline-flex min-h-[40px] w-full items-center justify-center gap-1 rounded-xl px-2 py-1.5 text-[11px] font-extrabold transition-colors sm:px-3.5 sm:text-xs ${tile.btnClass}`}
               >
-                <span>{isOpen ? 'Aperto qui sotto ↓' : tile.cta}</span>
+                <span>{isOpen ? 'Aperto ↓' : tile.cta}</span>
               </span>
             </button>
           );
         })}
       </section>
 
+      <div ref={workspaceRef} />
+
       {/* LIVE FEEDBACK BANNER */}
       {feedback && (
         <div
           role="status"
           aria-live="polite"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-[#047857] bg-[#D1FAE5] px-5 py-4 text-sm font-extrabold text-[#0F172A] shadow-sm"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-[#047857] bg-[#D1FAE5] px-4 py-3.5 text-sm font-extrabold text-[#0F172A] shadow-sm sm:px-5 sm:py-4"
         >
           <span className="flex items-center gap-2.5">
             <CheckCircle2 className="h-5 w-5 shrink-0 text-[#047857]" aria-hidden="true" />
@@ -540,17 +550,17 @@ export const StatusRouteView: React.FC<StatusRouteViewProps> = ({ mode }) => {
 
       {/* -------- VERDE: 1) ESERCIZI & LINEE GUIDA OMS 2020 -------- */}
       {mode === 'green' && openTileId === 'g-move' && (
-        <section className="space-y-6 rounded-3xl border-4 border-[#047857] bg-white p-6 shadow-md sm:p-8">
-          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#047857]/15 pb-5">
+        <section className="space-y-5 rounded-3xl border-4 border-[#047857] bg-white p-4 shadow-md sm:space-y-6 sm:p-8">
+          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#047857]/15 pb-4 sm:pb-5">
             <div className="space-y-1.5">
               <div className="inline-flex items-center gap-2 rounded-lg bg-[#D1FAE5] px-3 py-1 text-xs font-extrabold text-[#047857]">
-                <Footprints className="h-4 w-4" aria-hidden="true" />
+                <Footprints className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>Linee guida OMS / WHO 2020 · Fascia {whoGuideline.title}</span>
               </div>
-              <h2 className="font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
+              <h2 className="font-display text-xl font-bold text-[#0F172A] sm:text-3xl">
                 Esercizi guidati e sicuri per {activeCitizen.firstName} ({activeCitizen.declaredMinutesWeek} min questa settimana)
               </h2>
-              <p className="text-sm font-medium text-[#334155]">
+              <p className="text-xs font-medium text-[#334155] sm:text-sm">
                 <strong>Obiettivo OMS:</strong> {whoGuideline.aerobicTarget} ·{' '}
                 <strong>Forza & Equilibrio:</strong> {whoGuideline.strengthBalanceTarget}
               </p>
@@ -562,15 +572,15 @@ export const StatusRouteView: React.FC<StatusRouteViewProps> = ({ mode }) => {
                 setSection('life');
                 setLifeTab('movimento');
               }}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border-2 border-[#047857] px-4 py-2 text-xs font-extrabold text-[#047857] hover:bg-[#ECFDF5]"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border-2 border-[#047857] px-4 py-2 text-xs font-extrabold text-[#047857] hover:bg-[#ECFDF5] sm:w-auto"
             >
               <span>Apri tutte le 34 schede in LIFE →</span>
             </button>
           </div>
 
           {/* Filter by Motor Category */}
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-extrabold text-[#334155]">Filtra esercizio:</span>
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:pb-0">
+            <span className="shrink-0 text-xs font-extrabold text-[#334155]">Filtra:</span>
             {(['Tutte', 'Resistenza', 'Forza', 'Equilibrio', 'Coordinazione', 'Mobilità'] as const).map(
               (cat) => (
                 <button
@@ -585,7 +595,7 @@ export const StatusRouteView: React.FC<StatusRouteViewProps> = ({ mode }) => {
                     );
                     if (next) setSelectedExercise(next);
                   }}
-                  className={`min-h-[36px] rounded-xl px-3.5 py-1.5 text-xs font-extrabold transition-colors ${
+                  className={`min-h-[42px] rounded-xl px-3.5 py-1.5 text-xs font-extrabold transition-colors whitespace-nowrap shrink-0 ${
                     exerciseCat === cat
                       ? 'bg-[#047857] text-white'
                       : 'border-2 border-[#047857]/25 bg-[#ECFDF5] text-[#047857] hover:bg-[#D1FAE5]'
@@ -597,9 +607,9 @@ export const StatusRouteView: React.FC<StatusRouteViewProps> = ({ mode }) => {
             )}
           </div>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
             {/* List of exercises */}
-            <div className="max-h-[460px] space-y-2.5 overflow-y-auto pr-1 lg:col-span-5">
+            <div className="max-h-[290px] space-y-2.5 overflow-y-auto pr-1 sm:max-h-[460px] lg:col-span-5">
               {matchingExercises.map((ex) => {
                 const isSelected = selectedExercise?.id === ex.id;
                 const isDone = completedExerciseIds.includes(ex.id);
@@ -819,7 +829,7 @@ export const StatusRouteView: React.FC<StatusRouteViewProps> = ({ mode }) => {
               setInviteName('');
               setFeedback(`Invito creato per ${target} (${inviteRelation})! Codice: ${token.code}`);
             }}
-            className="flex flex-wrap gap-3 rounded-2xl border-2 border-[#1D4ED8]/25 bg-[#EFF6FF] p-5"
+            className="flex flex-col gap-3 rounded-2xl border-2 border-[#1D4ED8]/25 bg-[#EFF6FF] p-4 sm:flex-row sm:flex-wrap sm:p-5"
           >
             <input
               type="text"
@@ -827,13 +837,13 @@ export const StatusRouteView: React.FC<StatusRouteViewProps> = ({ mode }) => {
               placeholder="Nome (es. Marco o Giulia)"
               value={inviteName}
               onChange={(e) => setInviteName(e.target.value)}
-              className="min-h-[46px] min-w-[200px] flex-1 rounded-xl border-2 border-[#1D4ED8]/30 bg-white px-4 text-sm font-semibold"
+              className="min-h-[46px] w-full flex-1 rounded-xl border-2 border-[#1D4ED8]/30 bg-white px-4 text-sm font-semibold sm:min-w-[200px]"
             />
             <select
               aria-label="Ruolo"
               value={inviteRelation}
               onChange={(e) => setInviteRelation(e.target.value as CircleMember['roleLabel'])}
-              className="min-h-[46px] rounded-xl border-2 border-[#1D4ED8]/30 bg-white px-3 text-sm font-bold"
+              className="min-h-[46px] w-full rounded-xl border-2 border-[#1D4ED8]/30 bg-white px-3 text-sm font-bold sm:w-auto"
             >
               <option value="Vicino">Vicino di casa</option>
               <option value="Familiare">Familiare</option>
@@ -842,7 +852,7 @@ export const StatusRouteView: React.FC<StatusRouteViewProps> = ({ mode }) => {
             </select>
             <button
               type="submit"
-              className="min-h-[46px] rounded-xl bg-[#1D4ED8] px-6 py-2 text-sm font-extrabold text-white hover:bg-[#1E40AF]"
+              className="min-h-[46px] w-full rounded-xl bg-[#1D4ED8] px-6 py-2 text-sm font-extrabold text-white hover:bg-[#1E40AF] sm:w-auto"
             >
               Crea invito ora
             </button>

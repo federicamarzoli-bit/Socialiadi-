@@ -101,16 +101,16 @@ export const TrustCenterView: React.FC = () => {
   };
 
   return (
-    <main className="mx-auto max-w-[1280px] space-y-10 px-4 py-8 sm:px-6">
+    <main className="mx-auto max-w-[1280px] space-y-6 px-3 py-4 sm:space-y-10 sm:px-6 sm:py-8">
       {/* Header */}
-      <div className="rounded-3xl bg-white p-6 shadow-sm sm:p-7">
+      <div className="rounded-3xl bg-white p-4 shadow-sm sm:p-7">
         <p className="text-xs font-semibold text-[#C2310B]">
           Trust Center · Privacy by Design & Privacy by Default
         </p>
-        <h1 className="mt-1 font-display text-3xl font-bold text-[#047857] sm:text-4xl">
+        <h1 className="mt-1 font-display text-2xl font-bold text-[#047857] sm:text-4xl">
           I miei dati, le mie scelte — {activeCitizen.firstName} {activeCitizen.lastNameInitial}
         </h1>
-        <p className="mt-2 max-w-3xl text-base text-[#334155]">
+        <p className="mt-2 max-w-3xl text-sm text-[#334155] sm:text-base">
           Gli accessi sono impostati su <strong>negato per impostazione predefinita</strong>. Nessun
           pulsante «Accetto tutto», nessun consenso facoltativo preselezionato, nessun dato sanitario
           reale raccolto.
@@ -504,7 +504,43 @@ export const TrustCenterView: React.FC = () => {
           </button>
         </div>
 
-        <div className="mt-4 overflow-x-auto">
+        {/* Mobile Card View for Permission Matrix */}
+        <div className="mt-4 grid grid-cols-1 gap-3 md:hidden">
+          {matrixRoles.map((r) => {
+            const c1 = checkPermission(r, activeCitizen.id, 'contatto_organizzativo');
+            const c2 = checkPermission(r, activeCitizen.id, 'diario_attivita');
+            const c3 = checkPermission(r, activeCitizen.id, 'movimento_benessere');
+            const c4 = checkPermission(r, activeCitizen.id, 'raccordo_sociosanitario');
+            const rows = [
+              { label: 'Contatto org.', res: c1 },
+              { label: 'Diario attività', res: c2 },
+              { label: 'Movimento & Benessere', res: c3 },
+              { label: 'Raccordo sociosanitario', res: c4 },
+            ];
+            return (
+              <div key={r} className="rounded-xl border border-[#047857]/18 bg-[#F8FAFC] p-3.5 text-xs">
+                <p className="font-display text-sm font-bold text-[#047857]">{roleLabels[r].name}</p>
+                <div className="mt-2 grid grid-cols-2 gap-2">
+                  {rows.map((item) => (
+                    <div key={item.label} className="rounded-lg bg-white p-2">
+                      <p className="text-[11px] font-medium text-[#475569]">{item.label}</p>
+                      <p
+                        className={`font-bold ${
+                          item.res.allowed ? 'text-[#047857]' : 'text-[#9E2607]'
+                        }`}
+                      >
+                        {item.res.allowed ? 'Consentito' : 'Negato'}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Desktop Table View */}
+        <div className="mt-4 hidden overflow-x-auto md:block">
           <table className="w-full min-w-[680px] border-collapse text-left text-xs">
             <thead>
               <tr className="border-b border-[#047857]/20 text-[#334155]">

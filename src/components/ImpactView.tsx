@@ -39,13 +39,13 @@ export const ImpactView: React.FC = () => {
   ];
 
   return (
-    <main className="mx-auto max-w-[1280px] space-y-10 px-4 py-8 sm:px-6">
-      <div className="rounded-3xl bg-white p-6 shadow-sm sm:p-8">
+    <main className="mx-auto max-w-[1280px] space-y-6 px-3 py-4 sm:space-y-10 sm:px-6 sm:py-8">
+      <div className="rounded-3xl bg-white p-4 shadow-sm sm:p-8">
         <p className="text-xs font-bold text-[#C2310B]">Impatto e Validazione</p>
-        <h1 className="mt-1 font-display text-3xl font-bold text-[#047857] sm:text-4xl">
+        <h1 className="mt-1 font-display text-2xl font-bold text-[#047857] sm:text-4xl">
           Il valore della comunità e Research Observatory
         </h1>
-        <p className="mt-2 max-w-3xl text-base text-[#334155]">
+        <p className="mt-2 max-w-3xl text-sm text-[#334155] sm:text-base">
           Numeri calcolati in tempo reale sui dati sintetici della demo.{' '}
           <strong>Non rappresentano risultati scientifici né prove di efficacia clinica.</strong>
         </p>
@@ -62,19 +62,19 @@ export const ImpactView: React.FC = () => {
       <section aria-labelledby="valore-kpi-heading" className="space-y-4">
         <div className="flex items-center gap-2 text-white">
           <BarChart3 className="h-5 w-5 text-[#FBBF24]" aria-hidden="true" />
-          <h2 id="valore-kpi-heading" className="font-display text-2xl font-bold text-white">
+          <h2 id="valore-kpi-heading" className="font-display text-xl font-bold text-white sm:text-2xl">
             Indicatori di comunità (live)
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {indicators.map((ind) => (
-            <div key={ind.label} className="rounded-2xl border border-[#047857]/20 bg-white p-5">
+            <div key={ind.label} className="rounded-2xl border border-[#047857]/20 bg-white p-4 sm:p-5">
               <p className="text-xs font-bold text-[#334155]">{ind.label}</p>
-              <p className="font-mono-tabular mt-1.5 text-2xl font-bold text-[#047857]">
+              <p className="font-mono-tabular mt-1.5 text-xl font-bold text-[#047857] sm:text-2xl">
                 {ind.value}
               </p>
-              <p className="mt-1 text-xs font-medium text-[#334155]">{ind.note}</p>
+              <p className="mt-1 text-[11px] font-medium text-[#334155] sm:text-xs">{ind.note}</p>
             </div>
           ))}
         </div>

@@ -25,6 +25,16 @@
     background-color: var(--color-petrol);
     color: var(--color-ink);
     scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  button, a, select, input, textarea, label {
+    touch-action: manipulation;
   }
 
   html.text-scale-large {
@@ -49,6 +59,19 @@
     outline: 3px solid #1D4ED8;
     outline-offset: 2px;
   }
+}
+
+.pb-safe {
+  padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

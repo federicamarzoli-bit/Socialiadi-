@@ -210,29 +210,29 @@ export const HomeView: React.FC = () => {
   };
 
   return (
-    <main className="mx-auto max-w-[1280px] space-y-6 px-4 py-6 sm:px-6">
+    <main className="mx-auto max-w-[1280px] space-y-5 px-3 py-4 sm:space-y-6 sm:px-6 sm:py-6">
       {/* FIRST SCREEN CORE: OFFICIAL ICON + "SOCIALIADI" + NEUTRAL-TO-COLORED TRAFFIC LIGHT */}
       <section
         aria-labelledby="home-semaforo-heading"
-        className={`rounded-3xl border-2 p-5 shadow-sm transition-colors duration-300 sm:p-7 ${trafficStatus.sectionClass}`}
+        className={`rounded-3xl border-2 p-4 shadow-sm transition-colors duration-300 sm:p-7 ${trafficStatus.sectionClass}`}
       >
-        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-12 lg:gap-6">
           {/* App Icon + SOCIALIADI Wordmark + Neutral/Selected Status Ring */}
-          <div className="flex flex-col items-center gap-3 text-center lg:col-span-4">
-            <div className={`relative rounded-[28px] p-1.5 transition-all duration-300 ${trafficStatus.ringClass}`}>
+          <div className="flex flex-col items-center gap-2.5 text-center lg:col-span-4">
+            <div className={`relative rounded-[24px] p-1.5 transition-all duration-300 sm:rounded-[28px] ${trafficStatus.ringClass}`}>
               <img
                 src="/assets/aistudio/Icona_0ff15107.JPG"
                 alt="Icona ufficiale SOCIALIADI"
-                className="h-36 w-36 rounded-3xl object-cover shadow-md sm:h-40 sm:w-40"
+                className="h-28 w-28 rounded-2xl object-cover shadow-md sm:h-36 sm:w-36 sm:rounded-3xl lg:h-40 lg:w-40"
               />
               <span
                 aria-hidden="true"
-                className={`absolute -bottom-2 -right-2 h-8 w-8 rounded-full border-4 border-white shadow transition-colors duration-300 ${trafficStatus.dotClass}`}
+                className={`absolute -bottom-1.5 -right-1.5 h-7 w-7 rounded-full border-4 border-white shadow transition-colors duration-300 sm:h-8 sm:w-8 ${trafficStatus.dotClass}`}
               />
             </div>
 
-            <div className="space-y-1.5">
-              <p className="font-display text-3xl font-extrabold tracking-tight text-[#0F172A]">
+            <div className="space-y-1">
+              <p className="font-display text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-3xl">
                 Socialiadi
               </p>
               <span
@@ -247,15 +247,15 @@ export const HomeView: React.FC = () => {
           </div>
 
           {/* 3-Color Traffic-Light Selector (Neutral cards until user clicks/hovers) */}
-          <div className="space-y-4 lg:col-span-8">
-            <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="space-y-3.5 sm:space-y-4 lg:col-span-8">
+            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:flex-wrap sm:items-start">
               <div>
                 <p className="text-xs font-extrabold uppercase tracking-wider text-[#475569]">
                   ASCOLTAMI · {activeCitizen.firstName} ({activeCitizen.age} anni)
                 </p>
                 <h1
                   id="home-semaforo-heading"
-                  className="font-display text-2xl font-bold text-[#0F172A] sm:text-3xl"
+                  className="font-display text-xl font-bold text-[#0F172A] sm:text-3xl"
                 >
                   Come stai oggi? Tocca un colore per iniziare:
                 </h1>
@@ -265,10 +265,10 @@ export const HomeView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setSection('login')}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border-2 border-[#047857]/35 bg-[#ECFDF5] px-3 py-1.5 text-xs font-extrabold text-[#047857] hover:bg-[#D1FAE5]"
+                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border-2 border-[#047857]/35 bg-[#ECFDF5] px-3 py-1.5 text-xs font-extrabold text-[#047857] hover:bg-[#D1FAE5] sm:flex-initial"
                 >
-                  <UserPlus className="h-4 w-4" aria-hidden="true" />
-                  <span>Inserisci i tuoi dati & consensi</span>
+                  <UserPlus className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Inserisci dati & consensi</span>
                 </button>
 
                 <button
@@ -278,7 +278,7 @@ export const HomeView: React.FC = () => {
                       `Socialiadi. Tocca un colore del semaforo: Verde se stai bene, Giallo se sei indecisa e vuoi compagnia, Rosso se hai bisogno del medico o di un supporto rapido.`
                     )
                   }
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border-2 border-[#CBD5E1] bg-[#F8FAFC] px-3 py-1.5 text-xs font-extrabold text-[#334155] hover:bg-[#E2E8F0]"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border-2 border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-1.5 text-xs font-extrabold text-[#334155] hover:bg-[#E2E8F0]"
                 >
                   <Volume2 className="h-4 w-4" aria-hidden="true" />
                   <span>Ascolta</span>
@@ -436,32 +436,34 @@ export const HomeView: React.FC = () => {
               <p className="text-xs font-extrabold text-[#1D4ED8]">
                 Invita un vicino, nipote o amico in 10 secondi:
               </p>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
                 <input
                   type="text"
                   aria-label="Nome della persona da invitare"
                   placeholder="Nome (es. Marco)"
                   value={inviteName}
                   onChange={(e) => setInviteName(e.target.value)}
-                  className="min-h-[42px] min-w-[140px] flex-1 rounded-xl border-2 border-[#1D4ED8]/30 bg-white px-3 text-sm font-semibold text-[#0F172A]"
+                  className="min-h-[44px] w-full flex-1 rounded-xl border-2 border-[#1D4ED8]/30 bg-white px-3 text-sm font-semibold text-[#0F172A] sm:min-w-[140px]"
                 />
-                <select
-                  aria-label="Ruolo nella rete"
-                  value={inviteRelation}
-                  onChange={(e) => setInviteRelation(e.target.value as CircleMember['roleLabel'])}
-                  className="min-h-[42px] rounded-xl border-2 border-[#1D4ED8]/30 bg-white px-2.5 text-sm font-bold text-[#0F172A]"
-                >
-                  <option value="Vicino">Vicino</option>
-                  <option value="Familiare">Familiare</option>
-                  <option value="Giovane">Giovane</option>
-                  <option value="Volontario">Volontario</option>
-                </select>
-                <button
-                  type="submit"
-                  className="min-h-[42px] rounded-xl bg-[#1D4ED8] px-4 py-2 text-sm font-extrabold text-white hover:bg-[#1E40AF]"
-                >
-                  Crea legame
-                </button>
+                <div className="flex gap-2">
+                  <select
+                    aria-label="Ruolo nella rete"
+                    value={inviteRelation}
+                    onChange={(e) => setInviteRelation(e.target.value as CircleMember['roleLabel'])}
+                    className="min-h-[44px] flex-1 rounded-xl border-2 border-[#1D4ED8]/30 bg-white px-2.5 text-sm font-bold text-[#0F172A] sm:flex-initial"
+                  >
+                    <option value="Vicino">Vicino</option>
+                    <option value="Familiare">Familiare</option>
+                    <option value="Giovane">Giovane</option>
+                    <option value="Volontario">Volontario</option>
+                  </select>
+                  <button
+                    type="submit"
+                    className="min-h-[44px] rounded-xl bg-[#1D4ED8] px-4 py-2 text-sm font-extrabold text-white hover:bg-[#1E40AF] shrink-0"
+                  >
+                    Crea legame
+                  </button>
+                </div>
               </div>
               {lastCreatedCode && (
                 <p className="text-xs font-bold text-[#1D4ED8]">
@@ -474,7 +476,7 @@ export const HomeView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSection('link')}
-                className="inline-flex items-center gap-1 text-[#1D4ED8] hover:underline"
+                className="inline-flex min-h-[44px] items-center gap-1 text-[#1D4ED8] hover:underline"
               >
                 <span>Apri LINK e Banca del Tempo</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -482,7 +484,7 @@ export const HomeView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSection('care')}
-                className="inline-flex items-center gap-1 text-[#C2310B] hover:underline"
+                className="inline-flex min-h-[44px] items-center gap-1 text-[#C2310B] hover:underline"
               >
                 <span>ASCOLTAMI & Scheda A4</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -509,7 +511,7 @@ export const HomeView: React.FC = () => {
           </div>
 
           <div className="flex-1 space-y-3.5 p-5">
-            <div className="flex flex-wrap gap-2">
+            <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:gap-2 sm:pb-0">
               {(['Nonna & Nipote', 'Vicini di casa', 'Da seduti'] as const).map((grp) => (
                 <button
                   key={grp}
@@ -518,7 +520,7 @@ export const HomeView: React.FC = () => {
                     setMoveGroup(grp);
                     setMoveIdx(0);
                   }}
-                  className={`min-h-[36px] rounded-xl px-3 py-1.5 text-xs font-extrabold transition-colors ${
+                  className={`min-h-[44px] rounded-xl px-3 py-1.5 text-xs font-extrabold transition-colors whitespace-nowrap shrink-0 ${
                     moveGroup === grp
                       ? 'bg-[#047857] text-white'
                       : 'border-2 border-[#047857]/30 bg-[#ECFDF5] text-[#047857] hover:bg-[#D1FAE5]'
@@ -535,7 +537,7 @@ export const HomeView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setMoveIdx((i) => i + 1)}
-                  className="inline-flex items-center gap-1 underline"
+                  className="inline-flex min-h-[36px] items-center gap-1 underline"
                 >
                   <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Altra idea</span>
@@ -547,13 +549,13 @@ export const HomeView: React.FC = () => {
               <p className="mt-0.5 text-xs font-medium text-[#334155]">{currentMove.howTo}</p>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
               <button
                 type="button"
                 onClick={handleDoMoveNow}
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#047857] px-4 py-2 text-sm font-extrabold text-white shadow-sm hover:bg-[#065F46]"
+                className="inline-flex min-h-[46px] w-full flex-1 items-center justify-center gap-2 rounded-xl bg-[#047857] px-4 py-2 text-sm font-extrabold text-white shadow-sm hover:bg-[#065F46]"
               >
-                <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>Fatto insieme! (+{currentMove.durationMin} min)</span>
               </button>
               <button
@@ -562,7 +564,7 @@ export const HomeView: React.FC = () => {
                   setSection('life');
                   setLifeTab('movimento');
                 }}
-                className="min-h-[44px] rounded-xl border-2 border-[#047857] px-3.5 py-2 text-xs font-extrabold text-[#047857] hover:bg-[#ECFDF5]"
+                className="min-h-[44px] w-full rounded-xl border-2 border-[#047857] px-3.5 py-2 text-xs font-extrabold text-[#047857] hover:bg-[#ECFDF5] sm:w-auto"
               >
                 32 Giochi & 34 Schede →
               </button>
@@ -588,13 +590,13 @@ export const HomeView: React.FC = () => {
           </div>
 
           <div className="flex-1 space-y-3.5 p-5">
-            <div className="flex flex-wrap gap-2">
+            <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:gap-2 sm:pb-0">
               {QUICK_FOODS.map((f, idx) => (
                 <button
                   key={f.id}
                   type="button"
                   onClick={() => setFoodIdx(idx)}
-                  className={`min-h-[36px] rounded-xl px-3 py-1.5 text-xs font-extrabold transition-colors ${
+                  className={`min-h-[44px] rounded-xl px-3 py-1.5 text-xs font-extrabold transition-colors whitespace-nowrap shrink-0 ${
                     foodIdx === idx
                       ? 'bg-[#9D174D] text-white'
                       : 'border-2 border-[#9D174D]/30 bg-[#FDF2F8] text-[#9D174D] hover:bg-[#FCE7F3]'
@@ -615,13 +617,13 @@ export const HomeView: React.FC = () => {
               <p className="mt-0.5 text-xs font-medium text-[#334155]">{currentFood.tip}</p>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
               <button
                 type="button"
                 onClick={handleOrganizeMealNow}
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#C2310B] px-4 py-2 text-sm font-extrabold text-white shadow-sm hover:bg-[#9E2607]"
+                className="inline-flex min-h-[46px] w-full flex-1 items-center justify-center gap-2 rounded-xl bg-[#C2310B] px-4 py-2 text-sm font-extrabold text-white shadow-sm hover:bg-[#9E2607]"
               >
-                <Utensils className="h-4 w-4" aria-hidden="true" />
+                <Utensils className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>Organizza a tavola oggi!</span>
               </button>
               <button
@@ -630,7 +632,7 @@ export const HomeView: React.FC = () => {
                   setSection('life');
                   setLifeTab('a_tavola');
                 }}
-                className="min-h-[44px] rounded-xl border-2 border-[#9D174D] px-3.5 py-2 text-xs font-extrabold text-[#9D174D] hover:bg-[#FDF2F8]"
+                className="min-h-[44px] w-full rounded-xl border-2 border-[#9D174D] px-3.5 py-2 text-xs font-extrabold text-[#9D174D] hover:bg-[#FDF2F8] sm:w-auto"
               >
                 A Tavola & CREA/ISS →
               </button>
@@ -750,13 +752,13 @@ export const HomeView: React.FC = () => {
           <p className="text-xs font-extrabold uppercase tracking-wide text-[#334155]">
             Esplora tutte le sezioni complete e i dati approfonditi:
           </p>
-          <div className="mt-2.5 flex flex-wrap gap-2.5">
+          <div className="mt-2.5 grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:gap-2.5">
             <button
               type="button"
               onClick={() => setSection('care')}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border-2 border-[#C2310B]/30 bg-[#FFF7ED] px-3.5 py-1.5 text-xs font-extrabold text-[#C2310B] hover:bg-[#FFEDD5]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border-2 border-[#C2310B]/30 bg-[#FFF7ED] px-3.5 py-2 text-xs font-extrabold text-[#C2310B] hover:bg-[#FFEDD5]"
             >
-              <HeartHandshake className="h-4 w-4" aria-hidden="true" />
+              <HeartHandshake className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>CARE & ASCOLTAMI A4</span>
             </button>
 
@@ -766,63 +768,63 @@ export const HomeView: React.FC = () => {
                 setSection('life');
                 setLifeTab('socialiadi');
               }}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border-2 border-[#047857]/30 bg-[#ECFDF5] px-3.5 py-1.5 text-xs font-extrabold text-[#047857] hover:bg-[#D1FAE5]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border-2 border-[#047857]/30 bg-[#ECFDF5] px-3.5 py-2 text-xs font-extrabold text-[#047857] hover:bg-[#D1FAE5]"
             >
-              <Sparkles className="h-4 w-4" aria-hidden="true" />
+              <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>LIFE (32 Giochi · 34 Esercizi · Casa · Tavola)</span>
             </button>
 
             <button
               type="button"
               onClick={() => setSection('link')}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border-2 border-[#1D4ED8]/30 bg-[#EFF6FF] px-3.5 py-1.5 text-xs font-extrabold text-[#1D4ED8] hover:bg-[#DBEAFE]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border-2 border-[#1D4ED8]/30 bg-[#EFF6FF] px-3.5 py-2 text-xs font-extrabold text-[#1D4ED8] hover:bg-[#DBEAFE]"
             >
-              <PhoneCall className="h-4 w-4" aria-hidden="true" />
+              <PhoneCall className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>LINK & Banca del Tempo</span>
             </button>
 
             <button
               type="button"
               onClick={() => setSection('trust_center')}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border-2 border-[#0F172A]/20 bg-white px-3.5 py-1.5 text-xs font-extrabold text-[#0F172A] hover:bg-[#F8FAFC]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border-2 border-[#0F172A]/20 bg-white px-3.5 py-2 text-xs font-extrabold text-[#0F172A] hover:bg-[#F8FAFC]"
             >
-              <ShieldCheck className="h-4 w-4 text-[#1D4ED8]" aria-hidden="true" />
+              <ShieldCheck className="h-4 w-4 shrink-0 text-[#1D4ED8]" aria-hidden="true" />
               <span>Trust Center (GDPR)</span>
             </button>
 
             <button
               type="button"
               onClick={() => setSection('evidence_lab')}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border-2 border-[#0F172A]/20 bg-white px-3.5 py-1.5 text-xs font-extrabold text-[#0F172A] hover:bg-[#F8FAFC]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border-2 border-[#0F172A]/20 bg-white px-3.5 py-2 text-xs font-extrabold text-[#0F172A] hover:bg-[#F8FAFC]"
             >
-              <BookOpen className="h-4 w-4 text-[#047857]" aria-hidden="true" />
+              <BookOpen className="h-4 w-4 shrink-0 text-[#047857]" aria-hidden="true" />
               <span>Evidence Lab</span>
             </button>
 
             <button
               type="button"
               onClick={() => setSection('community_hub')}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border-2 border-[#0F172A]/20 bg-white px-3.5 py-1.5 text-xs font-extrabold text-[#0F172A] hover:bg-[#F8FAFC]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border-2 border-[#0F172A]/20 bg-white px-3.5 py-2 text-xs font-extrabold text-[#0F172A] hover:bg-[#F8FAFC]"
             >
-              <Building2 className="h-4 w-4 text-[#9D174D]" aria-hidden="true" />
+              <Building2 className="h-4 w-4 shrink-0 text-[#9D174D]" aria-hidden="true" />
               <span>Community Hub (Comuni & Bandi)</span>
             </button>
 
             <button
               type="button"
               onClick={() => setSection('health_hub')}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border-2 border-[#0F172A]/20 bg-white px-3.5 py-1.5 text-xs font-extrabold text-[#0F172A] hover:bg-[#F8FAFC]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border-2 border-[#0F172A]/20 bg-white px-3.5 py-2 text-xs font-extrabold text-[#0F172A] hover:bg-[#F8FAFC]"
             >
-              <Stethoscope className="h-4 w-4 text-[#0F766E]" aria-hidden="true" />
+              <Stethoscope className="h-4 w-4 shrink-0 text-[#0F766E]" aria-hidden="true" />
               <span>Health Hub (ASL & Chinesiologi)</span>
             </button>
 
             <button
               type="button"
               onClick={() => setSection('impact')}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border-2 border-[#0F172A]/20 bg-white px-3.5 py-1.5 text-xs font-extrabold text-[#C2310B] hover:bg-[#F8FAFC]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border-2 border-[#0F172A]/20 bg-white px-3.5 py-2 text-xs font-extrabold text-[#C2310B] hover:bg-[#F8FAFC]"
             >
-              <Calendar className="h-4 w-4" aria-hidden="true" />
+              <Calendar className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Dati & Research Observatory</span>
             </button>
           </div>

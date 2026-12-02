@@ -249,7 +249,7 @@ export const JuryDemoBar: React.FC = () => {
             type="button"
             disabled={current.step === 1}
             onClick={() => setDemoStep(Math.max(1, current.step - 1))}
-            className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border-2 border-[#047857]/30 bg-white px-3 py-1.5 text-xs font-bold text-[#047857] disabled:opacity-40"
+            className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border-2 border-[#047857]/30 bg-white px-3 py-1.5 text-xs font-bold text-[#047857] disabled:opacity-40"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Indietro</span>
@@ -258,9 +258,9 @@ export const JuryDemoBar: React.FC = () => {
           <button
             type="button"
             onClick={current.run}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#C2310B] px-4 py-1.5 text-xs font-bold text-white hover:bg-[#9E2607]"
+            className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#C2310B] px-4 py-1.5 text-xs font-bold text-white hover:bg-[#9E2607] sm:flex-initial"
           >
-            <Play className="h-3.5 w-3.5" aria-hidden="true" />
+            <Play className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>{current.actionLabel}</span>
           </button>
 
@@ -272,7 +272,7 @@ export const JuryDemoBar: React.FC = () => {
                 setDemoStep(next.step);
                 next.run();
               }}
-              className="inline-flex min-h-[40px] items-center gap-1 rounded-lg bg-[#047857] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#065F46]"
+              className="inline-flex min-h-[44px] items-center gap-1 rounded-xl bg-[#047857] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#065F46]"
             >
               <span>Avanti</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -281,7 +281,7 @@ export const JuryDemoBar: React.FC = () => {
             <button
               type="button"
               onClick={() => setDemoStep(null)}
-              className="inline-flex min-h-[40px] items-center gap-1 rounded-lg bg-[#047857] px-3.5 py-1.5 text-xs font-bold text-white"
+              className="inline-flex min-h-[44px] items-center gap-1 rounded-xl bg-[#047857] px-3.5 py-1.5 text-xs font-bold text-white"
             >
               <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
               <span>Fine demo</span>
@@ -292,7 +292,7 @@ export const JuryDemoBar: React.FC = () => {
             type="button"
             onClick={() => setDemoStep(null)}
             aria-label="Chiudi percorso guidato"
-            className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg border-2 border-[#0F172A]/20 bg-white text-[#0F172A]"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border-2 border-[#0F172A]/20 bg-white text-[#0F172A]"
           >
             <X className="h-4 w-4" />
           </button>
